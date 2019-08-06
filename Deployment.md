@@ -1,5 +1,3 @@
-## Deployment
-
 > The current domain name is `*.ir.local`. Replace `*.ir.local` in the instruction with you domain name during deployment process
 
 1. Install the latest stable version of `docker` and `docker-compose`
