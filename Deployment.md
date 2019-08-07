@@ -1,5 +1,15 @@
 > The current domain name is `*.ir.local`. Replace `*.ir.local` in the instruction with you domain name during deployment process
 
+## Pull Submodules
+
+**mthc** relies on `Cortex-Analyzers` and my custom version of `misp-docker` in a form of submodule. Thus, we need to pull a latest version of both first with `git`:
+
+```
+git submodule update --init --recursive
+```
+
+## Configuration
+
 1. Install the latest stable version of `docker` and `docker-compose`
 
 ```
