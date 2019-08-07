@@ -34,17 +34,17 @@ Name of certificates and keys must be the same as name of virtual hosts specifie
 See more information about SSL/TLS configuration on [jwilder/nginx-proxy](https://github.com/jwilder/nginx-proxy)
 
 On **misp-db**, update the following parameters:
-    - `MYSQL_USER` for MySQL user
-    - `MYSQL_PASSWORD` for MySQL password
-    - `MYSQL_ROOT_PASSWORD` for MySQL root password
+- `MYSQL_USER` for MySQL user
+- `MYSQL_PASSWORD` for MySQL password
+- `MYSQL_ROOT_PASSWORD` for MySQL root password
 
 On **misp-web**, update the following parameters:
-    - `MYSQL_USER` for MySQL user as specified on `misp-db`
-    - `MYSQL_PASSWORD` for MySQL password as specified on `misp-db`
-    - `MISP_ADMIN_EMAIL` for username and login email
-    - `MISP_ADMIN_PASSPHRASE` for administrator password
-    - `MISP_BASEURL` for base URL to access the instance
-    - `TIMEZONE` for the accurate date and time
+- `MYSQL_USER` for MySQL user as specified on `misp-db`
+- `MYSQL_PASSWORD` for MySQL password as specified on `misp-db`
+- `MISP_ADMIN_EMAIL` for username and login email
+- `MISP_ADMIN_PASSPHRASE` for administrator password
+- `MISP_BASEURL` for base URL to access the instance
+- `TIMEZONE` for the accurate date and time
 
 For all `VIRTUAL_HOST`, update values to domain names you want to make available
 
