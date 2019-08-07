@@ -45,7 +45,7 @@ sudo sysctl -p
 6. Deploy services on `docker-compose.yml`
 
 ```
-docker-compose.yml up -d
+docker-compose up -d
 ```
 
 7. **MISP API key**
