@@ -77,7 +77,7 @@ Next for **Cortex API key**, access `cortex.ir.local` to create a new administra
 
 Finally, we need to update `./conf/thehive.conf` for our **MISP API key** and **Cortex API KEY**, add the keys on [L138](https://github.com/pe3zx/mthc/blob/master/conf/thehive.conf#L138) for Cortex and [L166](https://github.com/pe3zx/mthc/blob/master/conf/thehive.conf#L166) for MISP.
 
-Enforce new setting for TheHive by restart `mthc_thehive_1` container, you will see the green lights on TheHive which indicate that MISP and Cortex integration is now working.
+Enforce new setting for TheHive by restarting `mthc_thehive_1` container, you will see the green lights on TheHive which indicate that MISP and Cortex integration is now working.
 
 <p align="center">
   <img src="https://github.com/pe3zx/mthc/blob/master/imgs/thehive.jpg">
