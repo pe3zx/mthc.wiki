@@ -27,21 +27,30 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 ## Update `docker-compose.yml`
 
-2. Update parameters in `docker-compose.yml` as follows:
-    - **nginx-proxy**: if you want to access via HTTPS, certificate and keys must be added to `./certs/`. Name of certificates and keys must be the same as name of virtual hosts specified on `VIRTUAL_HOST` for example, `misp.ir.local.crt` and `misp.ir.local.key` for `misp.ir.local`.  See more information about SSL/TLS configuration on [jwilder/nginx-proxy](https://github.com/jwilder/nginx-proxy)
-    - **misp-db**: Update
-        - `MYSQL_USER` for MySQL user
-        - `MYSQL_PASSWORD` for MySQL password
-        - `MYSQL_ROOT_PASSWORD` for MySQL root password
-    - **misp-web**: Update
-        - `MYSQL_USER` for MySQL user as specified on `misp-db`
-        - `MYSQL_PASSWORD` for MySQL password as specified on `misp-db`
-        - `MISP_ADMIN_EMAIL` for username and login email
-        - `MISP_ADMIN_PASSPHRASE` for administrator password
-        - `MISP_BASEURL` for base URL to access the instance
-        - `TIMEZONE` for the accurate date and time
-    - **VIRTUAL_HOST**: update all `VIRTUAL_HOST` to a domain name you want to make available.
-3. On `./conf/cortex.conf`, make changes with the following lines:
+On **nginx-proxy**, if you want to access via HTTPS, certificate and keys must be added to `./certs/`. 
+
+Name of certificates and keys must be the same as name of virtual hosts specified on `VIRTUAL_HOST` for example, `misp.ir.local.crt` and `misp.ir.local.key` for `misp.ir.local`.  
+
+See more information about SSL/TLS configuration on [jwilder/nginx-proxy](https://github.com/jwilder/nginx-proxy)
+
+On **misp-db**, update the following parameters:
+    - `MYSQL_USER` for MySQL user
+    - `MYSQL_PASSWORD` for MySQL password
+    - `MYSQL_ROOT_PASSWORD` for MySQL root password
+
+On **misp-web**, update the following parameters:
+    - `MYSQL_USER` for MySQL user as specified on `misp-db`
+    - `MYSQL_PASSWORD` for MySQL password as specified on `misp-db`
+    - `MISP_ADMIN_EMAIL` for username and login email
+    - `MISP_ADMIN_PASSPHRASE` for administrator password
+    - `MISP_BASEURL` for base URL to access the instance
+    - `TIMEZONE` for the accurate date and time
+
+For all `VIRTUAL_HOST`, update values to domain names you want to make available
+
+## Update TheHive and Cortex Configuration
+
+On `./conf/cortex.conf`, make changes with the following lines:
     - `play.http.secret.key` for the secret key used in secure cryptographic functions
     - `path` for Cortex-Analyzers if there is any change
 4. On `./conf/thehive.conf`, make changes with the following lines:
