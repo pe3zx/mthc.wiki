@@ -8,11 +8,10 @@
 git submodule update --init --recursive
 ```
 
-## Configuration
+## Docker and Docker Compose Installation
 
-1. Install the latest stable version of `docker` and `docker-compose`
+Install the latest stable version of `docker` and `docker-compose`
 
-```
 # Download and install Docker with get-docker.sh
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 
@@ -24,6 +23,8 @@ sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-
 sudo chmod +x /usr/local/bin/docker-compose
 sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
+
+## Update `docker-compose.yml`
 
 2. Update parameters in `docker-compose.yml` as follows:
     - **nginx-proxy**: if you want to access via HTTPS, certificate and keys must be added to `./certs/`. Name of certificates and keys must be the same as name of virtual hosts specified on `VIRTUAL_HOST` for example, `misp.ir.local.crt` and `misp.ir.local.key` for `misp.ir.local`.  See more information about SSL/TLS configuration on [jwilder/nginx-proxy](https://github.com/jwilder/nginx-proxy)
