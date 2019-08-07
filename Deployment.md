@@ -28,7 +28,7 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
         - `MISP_ADMIN_PASSPHRASE` for administrator password
         - `MISP_BASEURL` for base URL to access the instance
         - `TIMEZONE` for the accurate date and time
-    - **VIRTUAL_HOST**: update `VIRTUAL_HOST` environment variable to a domain name you want to make available.
+    - **VIRTUAL_HOST**: update all `VIRTUAL_HOST` to a domain name you want to make available.
 3. On `./conf/cortex.conf`, make changes with the following lines:
     - `play.http.secret.key` for the secret key used in secure cryptographic functions
     - `path` for Cortex-Analyzers if there is any change
