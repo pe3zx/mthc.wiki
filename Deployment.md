@@ -25,6 +25,13 @@ sudo chmod +x /usr/local/bin/docker-compose
 sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 ```
 
+Increase limits on `mmapfs` on host for Elasticsearch with
+
+```
+echo -e "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+```
+
 ## Update `docker-compose.yml`
 
 On **nginx-proxy**, if you want to access via HTTPS, certificate and keys must be added to `./certs/`. 
@@ -50,37 +57,27 @@ For all `VIRTUAL_HOST`, update values to domain names you want to make available
 
 ## Update TheHive and Cortex Configuration
 
-On `./conf/cortex.conf`, make changes with the following lines:
-    - `play.http.secret.key` for the secret key used in secure cryptographic functions
-    - `path` for Cortex-Analyzers if there is any change
-4. On `./conf/thehive.conf`, make changes with the following lines:
-    - `play.http.secret.key` for the secret key used in secure cryptographic functions
-    - `play.ws.ssl.loose.acceptAnyCertificate` to `true` if there is no SSL/TLS configuration
-5. Increase limits on `mmapfs` on host for Elasticsearch with
+For both `./conf/cortex.conf` and `./conf/thehive.conf`, update `play.http.secret.key` for the secret key used in secure cryptographic functions.
 
-```
-echo -e "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
-sudo sysctl -p
-```
+## Deploy With `docker-compose`
 
-6. Deploy services on `docker-compose.yml`
+Deploy services on `docker-compose.yml`
 
 ```
 docker-compose up -d
 ```
 
-7. **MISP API key**
-    - Access `misp.ir.local` with specified credentials. If it doesn't work, try with `admin@admin.test` and `admin`.
-    - MISP will generate API token for administrator account only after a user is login. You can either create and use API token of a new account or use administrator's token for testing purpose. Logging in and grabbing the token at `https://misp.ir.local/users/view/me` or `https://misp.ir.local/events/automation`
-8. **Cortex API key**
-    - Access `cortex.ir.local` to create a new administrator account
-    - On `https://cortex.ir.local/index.html#!/admin/users`, you can either create a new account with API key or create a new API key on administrator account
-9. **TheHive API key and configuration**
-    - On `./conf/thehive.conf`, update Cortex API key on line 138
-    - On `./conf/thehive.conf`, update MISP API key on line 166
-    - On host, restart `mthc_thehive_1` container to enforce new setting
-    - Check for green lights on TheHive dashbaord, MISP and Cortex integration should be enabled now.
-10. DONE!
+## Integration
+
+Retrieve **MISP API key** by accessing `misp.ir.local` with specified credentials. If it doesn't work, try with `admin@admin.test` and `admin`.
+
+MISP will generate API token for administrator account only after a user is login. You can either create and use API token of a new account or use administrator's token for testing purpose. Logging in and grabbing the token at `https://misp.ir.local/users/view/me` or `https://misp.ir.local/events/automation`
+
+Next for **Cortex API key**, access `cortex.ir.local` to create a new administrator account. On `https://cortex.ir.local/index.html#!/admin/users`, you can either create a new account with API key or create a new API key on administrator account
+
+Finally, we need to update `./conf/thehive.conf` for our **MISP API key** and **Cortex API KEY**, add the keys on [L138](https://github.com/pe3zx/mthc/blob/master/conf/thehive.conf#L138) for Cortex and [L166](https://github.com/pe3zx/mthc/blob/master/conf/thehive.conf#L166) for MISP.
+
+Enforce new setting for TheHive by restart `mthc_thehive_1` container, you will see the green lights on TheHive which indicate that MISP and Cortex integration is now working.
 
 <p align="center">
   <img src="https://github.com/pe3zx/mthc/blob/master/imgs/thehive.jpg">
