@@ -1,4 +1,4 @@
-## `exec user process caused "no such file or directory"`
+## exec user process caused "no such file or directory"
 
 This would be happened due to format of `run.sh` on [pe3zx/misp-docker](https://github.com/pe3zx/misp-docker/blob/master/web/run.sh). There are two possible solutions to fix this:
 
