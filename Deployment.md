@@ -12,6 +12,7 @@ git submodule update --init --recursive
 
 Install the latest stable version of `docker` and `docker-compose`
 
+```
 # Download and install Docker with get-docker.sh
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 
