@@ -54,7 +54,7 @@ chmod +r application.conf
 Another issue discovered on **Cortex** causes the platform failed to load contents on `/opt/Cortex-Analyzers/`. In this situation, I fix by remounting the partition with `exec` and assign `777` permission to `./apps/Cortex-Analyzers/` recursively.
 
 ```
-ortex_1         | [info] a.e.s.Slf4jLogger - Slf4jLogger started
+cortex_1         | [info] a.e.s.Slf4jLogger - Slf4jLogger started
 cortex_1         | [info] o.e.p.PluginsService - no modules loaded
 cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.index.reindex.ReindexPlugin]
 cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.join.ParentJoinPlugin]
