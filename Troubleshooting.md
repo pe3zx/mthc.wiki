@@ -52,3 +52,19 @@ chmod +r application.conf
 ```
 
 Another issue discovered on **Cortex** causes the platform failed to load contents on `/opt/Cortex-Analyzers/`. In this situation, I fix by remounting the partition with `exec` and assign `777` permission to `./apps/Cortex-Analyzers/` recursively.
+
+```
+ortex_1         | [info] a.e.s.Slf4jLogger - Slf4jLogger started
+cortex_1         | [info] o.e.p.PluginsService - no modules loaded
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.index.reindex.ReindexPlugin]
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.join.ParentJoinPlugin]
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.percolator.PercolatorPlugin]
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.script.mustache.MustachePlugin]
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.transport.Netty3Plugin]
+cortex_1         | [info] o.e.p.PluginsService - loaded plugin [org.elasticsearch.transport.Netty4Plugin]
+cortex_1         | [info] i.n.u.i.PlatformDependent - Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential syste
+m instability.
+cortex_1         | [warn] o.t.c.s.WorkerSrv - Worker directory (/opt/Cortex-Analyzers/analyzers) is not found
+cortex_1         | [warn] o.t.c.s.WorkerSrv - Worker directory (/opt/Cortex-Analyzers/responders) is not found
+cortex_1         | [info] o.t.c.s.WorkerSrv - New worker list:
+```
