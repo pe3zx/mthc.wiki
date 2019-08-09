@@ -6,9 +6,11 @@ This would be happened due to format of `run.sh` on [pe3zx/misp-docker](https://
 dos2unix run.sh
 ```
 
-## TheHive: Missing MISP connectors
+## TheHive and Cortex: Missing connectors/analyzers/responders
 
-In hardened environment, permissions of files are being configured which may resulting as missing of modules or connectors. For example in my environment, `connectors.misp.MispConnect` isn't loaded when TheHive is spinning up and no errors is provided.
+On hardened environment, permissions of mounted volumes are strictly controlled, for example by option like `noexec`. This control may cause issues on connectors/analyzers/responders loading. New permissions must be assigned to make the loading process works.
+
+One of issues discovered on **TheHive** causes `connectors.misp.MispConnect` failed to load and no errors are provided:
 
 ```
 thehive_1        | [info] o.r.Reflections - Reflections took 200 ms to scan 5 urls, producing 123 keys and 1346 values 
@@ -48,3 +50,5 @@ In this situation, verify that the permission of `/etc/thehive/application.conf`
 ```
 chmod +r application.conf
 ```
+
+Another issue discovered on **Cortex** causes the platform failed to load contents on `/opt/Cortex-Analyzers/`. In this situation, I fix by remounting the partition with `exec` and assign `777` permission to `./apps/Cortex-Analyzers/` recursively.
