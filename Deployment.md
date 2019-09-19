@@ -2,7 +2,7 @@
 
 ## Pull Submodules
 
-**mthc** relies on `Cortex-Analyzers` and my custom version of `misp-docker` in a form of submodule. Thus, we need to pull a latest version of both first with `git`:
+**mthc** relies on [Cortex-Analyzers](https://github.com/TheHive-Project/Cortex-Analyzers) and my custom version of [misp-docker](https://github.com/pe3zx/misp-docker) in a form of submodule. Thus, we need to pull a latest version of both first with `git`:
 
 ```
 git submodule update --init --recursive
@@ -65,6 +65,15 @@ Deploy services on `docker-compose.yml`
 
 ```
 docker-compose up -d
+```
+
+## Install dependencies for Cortex-Analyzers
+
+As mentioned on [installation guide](https://github.com/TheHive-Project/CortexDocs/blob/master/installation/install-guide.md#analyzers-and-responders), we need to install all required dependencies for the analyzers which could be done simply by:
+
+```
+for I in $(find Cortex-Analyzers -name 'requirements.txt'); do sudo -H pip2 install -r $I; done && \
+for I in $(find Cortex-Analyzers -name 'requirements.txt'); do sudo -H pip3 install -r $I || true; done
 ```
 
 ## Integration
