@@ -72,8 +72,8 @@ docker-compose up -d
 As mentioned on [installation guide](https://github.com/TheHive-Project/CortexDocs/blob/master/installation/install-guide.md#analyzers-and-responders), we need to install all required dependencies for the analyzers which could be done simply by:
 
 ```
-for I in $(find Cortex-Analyzers -name 'requirements.txt'); do sudo -H pip2 install -r $I; done && \
-for I in $(find Cortex-Analyzers -name 'requirements.txt'); do sudo -H pip3 install -r $I || true; done
+for I in $(find Cortex-Analyzers -name 'requirements.txt'); do pip2 install -r $I; done && \
+for I in $(find Cortex-Analyzers -name 'requirements.txt'); do pip3 install -r $I || true; done
 ```
 
 ## Integration
