@@ -68,3 +68,15 @@ cortex_1         | [warn] o.t.c.s.WorkerSrv - Worker directory (/opt/Cortex-Anal
 cortex_1         | [warn] o.t.c.s.WorkerSrv - Worker directory (/opt/Cortex-Analyzers/responders) is not found
 cortex_1         | [info] o.t.c.s.WorkerSrv - New worker list:
 ```
+
+## TheHive and Cortex: Services started before Elasticsearch is ready
+
+In some case, the Elasticsearch service may not ready yet which resulting as errors on TheHive and Cortex service:
+
+```
+cortex_1         | [info] o.t.c.s.ErrorHandler - GET /api/user/current returned 520
+cortex_1         | org.elasticsearch.transport.RemoteTransportException: [KBrQQVH][172.16.0.9:9300][indices:data/read/search]
+cortex_1         | Caused by: org.elasticsearch.index.IndexNotFoundException: no such index
+```
+
+You can try examining logs from the Elasticsearch service to see if the service is ready or not. If the Elasticsearch service is ready, try restarting both TheHive and Cortex service would resolve the connection issues.
