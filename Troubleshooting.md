@@ -1,3 +1,39 @@
+## Table of Contents
+
+- [TheHive: StreamSrv 504 Gateway](#thehive-streamsrv-504-gateway)
+- [MISP: exec user process caused "no such file or directory"](#misp-exec-user-process-caused-no-such-file-or-directory)
+- [TheHive and Cortex: Missing connectors/analyzers/responders](#thehive-and-cortex-missing-connectorsanalyzersresponders)
+- [TheHive and Cortex: Services started before Elasticsearch is ready](#thehive-and-cortex-services-started-before-elasticsearch-is-ready)
+
+## TheHive: StreamSrv 504 Gateway
+
+TheHive relies on a long polling stream API. Nginx config must include proxy timeout setting. [See more](https://github.com/TheHive-Project/TheHive/issues/1602). You can find the recommended config [here](https://github.com/TheHive-Project/TheHiveDocs/blob/master/admin/configuration.md#101-https-using-a-reverse-proxy)
+
+```
+server {
+    listen 443 ssl;
+    server_name thehive.example.com;
+
+    ssl_certificate ssl / thehive_cert.pem;
+    ssl_certificate_key ssl / thehive_key.pem;
+
+    proxy_connect_timeout 600;
+    proxy_send_timeout 600;
+    proxy_read_timeout 600;
+    send_timeout 600;
+    client_max_body_size 2 G;
+    proxy_buffering off;
+    client_header_buffer_size 8 k;
+
+    location / {
+        add_header Strict - Transport - Security "max-age=31536000; includeSubDomains";
+        proxy_pass http: //127.0.0.1:9000/;
+            proxy_http_version 1.1;
+        proxy_set_header Connection "";# cf.https: //github.com/akka/akka/issues/19542
+    }
+}
+```
+
 ## MISP: exec user process caused "no such file or directory"
 
 This would be happened due to format of `run.sh` on [pe3zx/misp-docker](https://github.com/pe3zx/misp-docker/blob/master/web/run.sh) is incorrect. Make sure EOL of `run.sh` file is Unix-style. You can change EOL on the file with `dos2unix` like this:
