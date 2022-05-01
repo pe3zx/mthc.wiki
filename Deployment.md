@@ -10,20 +10,10 @@ git submodule update --init --recursive
 
 ## Docker and Docker Compose Installation
 
-Install the latest stable version of `docker` and `docker-compose`
+Please refer to the official documentation for installation:
 
-```
-# Download and install Docker with get-docker.sh
-curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
-
-# Add current user to docker group
-sudo usermod -aG docker $USER
-
-# Download and setup docker-compose
-sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-sudo chmod +x /usr/local/bin/docker-compose
-sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
-```
+- [Get Docker](https://docs.docker.com/get-docker/)
+- [Install Docker Compose](https://docs.docker.com/compose/install/)
 
 Increase limits on `mmapfs` on host for Elasticsearch with
 
